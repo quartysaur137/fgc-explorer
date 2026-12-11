@@ -275,7 +275,7 @@ identifiers used in their rows' From-time formulas (marked *inferred* in the UI)
 `initialKnobs` is the scenario a first visit starts with (and **Restore initial settings** returns to): every knob of
 every group, switched on unless its group has `"enabled": false`, with the group's label as its note unless the knob has
 its own `note`. Each knob has a **Bound ID** `id`: `L1`, `L2`, … for lower bounds and `U1`, `U2`, … for upper bounds,
-numbered separately (the built-in ones are L1–L20 and U1–U442); keep them when editing and give new knobs the next free
+numbered separately (the built-in ones are L1–L20 and U1–U463); keep them when editing and give new knobs the next free
 one of their kind, since the bounds CSV (§3.5) matches rows to knobs by them. A missing id gets the next free one of its
 kind; a repeated or invalid one is reported and replaced the same way; other text is kept. A bare number is a Bound ID of
 the versions before the letters, which numbered all knobs together (the initial ones 1–33, the user's after them), and
@@ -323,7 +323,17 @@ n^{1/18}$, U440, which gives Exact Triangle in $n^{3 - 0.063/36} = n^{2.99825}$ 
 simpler, faster deterministic (min,+)-product for integer entries of size $n^{O(1)}$ in $\tilde O(n^{2.9963432})$; the
 group gives it to Distance Product and Directed Weighted APSP, U368–U369, and the reductions of the sheet carry it to
 the rest of the APSP class, among them the problems the paper names: Negative Triangle, Replacement Paths, Second
-Shortest Simple Path, Metricity, (min,+)-product verification, 2D Maximum Subarray) (off). The hypotheses of the
+Shortest Simple Path, Metricity, (min,+)-product verification, 2D Maximum Subarray) (off). Format 17 (December 2026)
+added two more groups of preprints, off: the 3SUM algorithm of **Chan, Itakura, Ma and Yu** (arXiv:2610.42012: integer
+3SUM in $n^{1.965}$, Monte Carlo, without fast matrix multiplication, U461; their deterministic real-valued algorithms
+are slower than those of Alman and Vassilevska Williams and are not listed) and the **hyperclique algorithms** of
+November 2026 (Fischer, arXiv:2611.03880, 3-uniform 4-hyperclique in $n^{3.99999}$ with Strassen's algorithm only, U462;
+Chan, Itakura, Ma and Yu, arXiv:2611.06813, in $n^{3.957}$ with rectangular matrix multiplication bounds that rest on
+the unrefereed $\omega \le 9/4$, and so $k$-hyperclique in $n^{k - 0.043\lfloor k/4 \rfloor}$ for every $k \ge 4$, U463),
+which refute the 3-uniform hyperclique hypothesis at every listed $k$ and, through R434, the 4-AP hypothesis
+($N^{1.9785}$). The descriptions of the 3SUM, $k$-Clique, 3-uniform hyperclique and $k$-AP hypotheses say since format
+17 which 2026 preprints refute them; Vassilevska Williams and Zamir's refutation of the $k$-Clique hypothesis for every
+$k \ge K_0$ (arXiv:2611.09764) has no knob, as neither $K_0$ nor the saving is explicit. The hypotheses of the
 problems added with rows R320–R365 are off too: the **OMv conjecture** (OMv needs $n^{3-o(1)}$, L10; it reaches OuMv,
 whose other consequences are dynamic problems), the **Hitting Set hypothesis** ($n^{2-o(1)}$ at $d = \mathrm{polylog}(n)$,
 L11), the **∀∀∃-OV hypothesis** ($n^{3-o(1)}$, L12) and the **3-uniform hyperclique hypothesis** ($n^{k-o(1)}$ for
@@ -336,8 +346,8 @@ with weights $n^{O(k)}$, L15; the 2026 Exact Triangle algorithm refutes it for e
 folding of row R458, which is tight there, and at $k = 4, 5$ through R470, one $(k-1)$-clique instance per vertex, which
 costs a factor $n$ (R469 does the same for Min-Weight $k$-Clique); without it, the 3SUM and APSP hypotheses give
 $n^{3-o(1)}$ for every $k$ through Exact Triangle and the row from $k$ to $k + 1$, R464). Two more groups (on) give upper
-bounds for most static problems of the sheet (§3.6): **Trivial algorithms** (198 knobs: brute force and textbook
-algorithms following from the definitions) and **Best known algorithms** (214 knobs: the fastest algorithms found in the
+bounds for most static problems of the sheet (§3.6): **Trivial algorithms** (208 knobs: brute force and textbook
+algorithms following from the definitions) and **Best known algorithms** (222 knobs: the fastest algorithms found in the
 literature, with sources); **Non-combinatorial algorithms** (off) holds Valiant's CFG parser and the transitive closure
 by fast matrix multiplication, which conflict with the combinatorial BMM hypothesis through R126 (Lee's reduction) and
 R356 (BMM to transitive closure), as that hypothesis only concerns combinatorial algorithms.
@@ -485,7 +495,7 @@ appended; the file's new problems get boxes after the current ones). Constants a
 **Export** writes the boxes in order, each box's knobs in a row each (an empty box as a row with only its problem), in
 the same format (formulas in `$...$`, exponents as numbers, all eight columns, and `Power` after `Runtime` when a knob
 has a power other than 1); reading it back gives the same boxes and knobs. The initial knobs keep their config ids
-(L1–L20, U1–U442), so their rows are grouped by problem rather than sorted by id; exporting right after "Restore initial
+(L1–L20, U1–U463), so their rows are grouped by problem rather than sorted by id; exporting right after "Restore initial
 settings" gives exactly `data/initial-bounds.csv`, the sample file (regenerate it with `npm run bounds-sample` after
 changing `initialKnobs`; a test fails while it is out of date). Knobs added in the app also get the next free ID of
 their kind, and each knob shows its Bound ID (`U7`).
@@ -537,6 +547,15 @@ secondary source. Conventions:
   fixes its free parameter $d$ there and optimizes the number of groups $g$.
 * Chan's $O(N^{d/2})$ for Weighted Depth holds for every constant $d \ge 3$: U361 lists $d \le 4$, and U441 (added with
   rows R463–R465) $d = 5, 6$, which the cubic lower bound of Max-Weight $k$-Clique (R463, R367) reaches through R277.
+* The ten problems added with rows R471–R490 (Dec 2026) got theirs from their sources and definitions (U443–U460):
+  Real Convolution 3SUM in $O(n^2)$ (and the algorithms of Real 3SUM through R474); OMv on matrices of bounded
+  VC-dimension or VC-density in $O(n^3)$, and in $\tilde O(n^{3-1/d})$ (randomized: Anand, van den Brand and McCarty for
+  VC-dimension, Cardinal, McCarty and Yuditsky for VC-density, as cited by Abboud, Akmal, Safier and Wallheimer);
+  combinatorial $K_{s,t}$-free triangle detection in $O(n^3)$ and $O(n^{3-2/s})$ (Kővári–Sós–Turán with
+  Chiba–Nishizeki); undirected node-weighted APSP in $O(nm + n^2 \log n)$ and $\tilde O(n^{(3+\omega)/2})$ (Abboud,
+  Fischer, Jin, Vassilevska Williams and Xi, as cited by Fischer); Z-OV in $O(n^2 d)$; min-max, min-equality, bounded
+  monotone and min-witness convolution in $O(n^2)$ and $\tilde O(n^{1.5})$ (Kosaraju; a split by frequency of values;
+  Bringmann, Dürr and Polak; blocks of $\sqrt n$ positions with one FFT each, derived here, no published bound found).
 * `Known algorithms`' $k$-Clique bound $n^{\omega k/3}$ (U14, Nešetřil–Poljak) holds when 3 divides $k$; since November
   2026 its regime is `k=const:[3,6]`. Before, it applied at every $k$ and beat the correct bounds for $k = 4, 5$,
   $\omega(1,1,2) < 3.250035$ and $\omega(1,2,2) < 4.085552$ (U341, U342), so that k-Clique showed $n^{3.16207}$ and
@@ -1173,7 +1192,7 @@ reductions first), and are computed when the list is opened.
   last, instead of covering each other; a message with Undo stays until closed or replaced. Removing boxes or bounds
   with × one after the other shares one message whose Undo brings all of them back (it brought back only the last).
 * **Left: scenario.** Import… / Export of a bounds CSV (§3.5), in the same segment style as the header. Then **one box
-  per problem of the scenario** (§3.4: the problems listed or with knobs; with the initial settings 208 of the 254
+  per problem of the scenario** (§3.4: the problems listed or with knobs; with the initial settings 218 of the 264
   problems, none of them dynamic, since knobs cannot hold their bounds; there are no preset buttons, because hypotheses are adjustable reference points rather than
   fixed truths: several fell in 2026). A box's head has a collapse toggle, the problem's name (click: select it,
   Shift-click: add it to the selection; its box is marked while selected), its bounds at the primary regime colored by
@@ -1223,7 +1242,7 @@ reductions first), and are computed when the list is opened.
   problems found and dims the others (and the reductions that do not join two problems found); the left panel shows
   only their boxes, marks the text found in names and notes and highlights the
   bounds found (a collapsed box with bounds found is shown open until the search changes or the box is closed; nothing
-  found says so); the problems table lists only the problems found, and its tab says how many ("Problems (12 of 254)";
+  found says so); the problems table lists only the problems found, and its tab says how many ("Problems (12 of 264)";
   the reductions table keeps its own filter: the
   reduction with that ID, or reductions between problems with that name). When the bounds change during a search (an
   import, a formula edited), the search is applied again: a bound that no longer matches loses its mark (and its box
@@ -1469,9 +1488,15 @@ value brought them, so a config at ω = 2.3 kept "Default 2.25: …" and had no 
 had the old default value is told it now has the new one (a message about the user's own data): a config of format 14
 at ω = 2.25 moved to 2.371339 without a word before. And the groups a format adds go where they are in the built-in
 config, after the nearest group before them there that the custom config has (the same label, or one of its knobs:
-the label may be an older one), not at the end (the SH group of format 15 was appended, far from the SETH groups). An
-edited reductions sheet saved before a format that changed the built-in sheet (`SHEET_CHANGED_IN`: formats 13, 15 and
-16) is kept as it is, with a message naming what it lacks and how to get the new sheet (export it first to keep the
+the label may be an older one), not at the end (the SH group of format 15 was appended, far from the SETH groups).
+Format 17 (December 2026) adds rows R471–R490 to the sheet, the config entries of five of their problems (the two OMv
+problems, $K_{s,t}$-free triangle detection, node-weighted APSP and Z-OV: their regimes and limits) and of rows R478,
+R479, R482 and R486 (free parameters, R486's formula; `ENTRIES_ADDED_IN`), U443–U460, the trivial and best known
+algorithms of the new problems (`KNOBS_ADDED_IN`), the groups `Chan, Itakura, Ma & Yu 2026` and `Hyperclique algorithms
+(Nov 2026)` (U461–U463, off; `GROUPS_ADDED_IN`), and changes the descriptions of the groups of the 3SUM, $k$-Clique,
+3-uniform hyperclique and $k$-AP hypotheses (`GROUP_DESCRIPTIONS_CHANGED_IN`). An
+edited reductions sheet saved before a format that changed the built-in sheet (`SHEET_CHANGED_IN`: formats 13, 15, 16
+and 17) is kept as it is, with a message naming what it lacks and how to get the new sheet (export it first to keep the
 edits).
 
 The messages that only describe such an upgrade (bounds added or updated) are not shown when the page loads
@@ -1647,7 +1672,17 @@ Unit tests (mocha + tsx) partition each module's input space:
   (R463–R465), with no regime beyond $k = 6$, Weighted Depth between $N^{3/2}$ and $N^{d/2}$ for $d = 4, 5, 6$, and
   Multiple Local Alignment has no fractional number of strings (R118, even $k$ only); with the 2026 algorithms the lopsided problem is at $n^{2 - 0.063/18}$, in conflict with the APSP hypothesis,
   and the Zero-Weight $k$-Clique hypothesis conflicts at $k = 3$ and 6 but not 4 and 5, while the $k$-Clique hypothesis
-  makes Zero-Weight $k$-Clique with constant weights tight at $n^{\omega k/3}$ ($k = 3, 6$).
+  makes Zero-Weight $k$-Clique with constant weights tight at $n^{\omega k/3}$ ($k = 3, 6$). The rows R471–R490: the
+  eleven without a formula are exactly R471, R472, R475, R476, R483–R485 and R487–R490; under the 3SUM, OMv, combinatorial
+  BMM and low-dimension OV hypotheses with the algorithms, OMv on matrices of VC-dimension 2 is tight at $n^{5/2}$, at
+  $d = 3, \dots, 6$ between $n^{3-\alpha_d}$ and $n^{3-1/d}$, VC-density at most $d$ tight at $n^{3-1/d}$ for
+  $d = 2, \dots, 6$, combinatorial $K_{s,t}$-free triangle detection between $n^{3-3/s}$ and $n^{3-2/s}$ ($s = 4, 5, 6$,
+  $t = 121$), Z-OV tight at $n^2$ and Real Convolution 3SUM at $n^2$, with no conflict, while the targets of the rows
+  without a formula have their algorithms only; with the groups of 2026, 3SUM is at $n^{1.965}$, 3-uniform
+  $k$-hyperclique at $n^{k - 0.043\lfloor k/4\rfloor}$ and 4-AP Detection at $N^{1.9785}$, in conflict with their
+  hypotheses. The overlay test (N1) counts 40 conflicts in the 2026 scenario since Real Convolution 3SUM came, and the
+  test of 3SUM through Exact Triangle also switches off R473, the integer-to-real row of Convolution 3SUM, as the path
+  R53, R473, R474 gives 3SUM the real-valued $n^{1.998}$ too.
 * **limits of parameters** (`constraints.ts`): parsing (powers in every notation, products, sums, constant factors, a
   reason; malformed ones, unknown parameters, a parameter bounding itself); clipping (none; limits that hold; a
   polynomial clipped to a polynomial or a polylogarithm; a chain, $m \le n\alpha$ lowering the limit of $t$; the
@@ -1707,7 +1742,10 @@ Unit tests (mocha + tsx) partition each module's input space:
   saved knob's default note "SETH" becomes the new one (the user's own note kept); format 15 data gets the notes of L1,
   L19 and L20 and the descriptions of the SH and (min,+)-convolution groups of format 16, and a custom config's ω the
   note and presets of now at any value when its note is an old built-in one or missing (a note of the user's own kept),
-  with a notice (own data) when its value was the old default; the current format is loaded as is; a saved
+  with a notice (own data) when its value was the old default; format 16 data gets the algorithms of format 17 (in the
+  groups of trivial and best known algorithms, switched on, and in its two groups of 2026, off), and a custom config of
+  format 16 its groups, the entries of its problems and rows and the new descriptions of the four hypotheses, where it
+  has the old ones (a description of the user's own kept); the current format is loaded as is; a saved
   `maxDepthUB` of 4 from
   formats 2 and 3 becomes 3 (other values and format 4 are kept); the focus mode is restored when valid; the family
   boxes are off before format 10 (whatever was saved) and as saved from format 10 on; the selection is not saved.
@@ -1957,6 +1995,21 @@ $\max(x_u, x_q)$ (one-dimensional bisection, as in §6.5). Dynamic *sources* wou
   the narrowest colour-spanning strip gets its 3SUM lower bound from GeomBase directly, through R39, whose ?? were filled
   in November 2026 with the natural reduction (Abellanas et al. omit their proof). #Exact Triangle → Exact Triangle
   (R457) has no formula (no explicit exponent).
+* The rows R471–R490 (Dec 2026) model their sources as follows. Eleven have no formula, like R108, R110 and R457: the
+  real-to-integer reductions of Fischer, Polak and Schmidt (R471, R472, R475, R476) turn an $n^{c-\epsilon}$ algorithm
+  into one of $n^{c-\Omega(\epsilon^2)}$ or $n^{c-\Omega(\epsilon^3)}$ through parameters chosen from $\epsilon$, which
+  no formula in $T$ expresses; Fischer's lower bounds for bottleneck paths, node-weighted APSP and unweighted APSP (R483–R485)
+  and Fischer, Jin and Xu's for four convolution problems (R487–R490) are stated as thresholds, and the sections with
+  their reductions lie beyond what could be read. Their statements are in the Restrictions. The structured OMv rows
+  (R477–R479) are the filtering reductions of Abboud, Akmal, Safier and Wallheimer: $\tilde O(n^{\rho})$ online
+  instances of the same size, each fed every query; R478 keeps Theorem 1.4's $\alpha_d$ for $d = 3, \dots, 6$ (a
+  legend of its From-time), not the sharper filters of their Section 4.1 ($15/28$ at $d = 3$, $1/3$ at $d = 4$).
+  $K_{s,t}$-free triangle detection is listed at $t = 121 = 5! + 1$: the reduction needs $t \ge (s-1)! + 1$, and a
+  $K_{s,(s-1)!+1}$-free graph is $K_{s,121}$-free for every $s \le 6$, so one fixed $t$ (a `fixed` free parameter of
+  R482) serves $s = 4, 5, 6$. Saha, Xu and Ye's OV to Z-OV (R486) works for every dimension $D(n) = \omega(1)$, which
+  the engine's classes cannot tell from $c \log n$: the config gives the produced dimension as $\log\log n$, a member of
+  the polylogarithmic class, so the row gives Z-OV what the low-dimension OV hypothesis gives OV. Real Convolution 3SUM
+  is in the sheet's three-array form; the paper's one-array form is equivalent to it by $O(n)$-time re-encodings.
 * $k$-SAT and CNF-SAT are separate problems since November 2026. A lower bound for CNF-SAT says nothing about its
   special case $k$-SAT, so the reductions that need a $k$-CNF formula with $O(n)$ clauses (sparsification: R248–R250,
   with sensitivity $K = c/\delta$ for $cn$ clauses, R256 and R344, whose targets have size $2^{(1+2\varepsilon)n}$, and
